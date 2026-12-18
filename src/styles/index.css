@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/inter';
+
+/* Design tokens: The Wedding Journal brand palette. */
+@theme {
+  --color-ivory: #faf8f4;
+  --color-cream: #f2ede5;
+  --color-champagne: #d8c3a5;
+  --color-champagne-deep: #b89f7c;
+  --color-rose: #d8b7b0;
+  --color-sage: #a7b5a0;
+  --color-ink: #40372f;
+  --color-ink-muted: #6f655b;
+  --color-line: #e7dfd3;
+  --color-danger: #9c4a42;
+  --color-danger-soft: #f6e6e3;
+  --color-success-soft: #e9eee6;
+
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-medium tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-champagne-deep;
+  }
+}
