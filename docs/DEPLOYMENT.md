@@ -9,11 +9,18 @@ Cloudflare Pages** (static frontend) + **GitHub** (source and CI).
 2. Install the CLI locally: `npx supabase --version` (no global install needed).
 3. Link and push migrations. Never edit production tables by hand; every change
    is a new file in `supabase/migrations/`.
+
    ```bash
    npx supabase login
    npx supabase link --project-ref <your-project-ref>
    npx supabase db push
    ```
+
+   **Or let GitHub do it:** add the repository secrets `SUPABASE_ACCESS_TOKEN`
+   (from supabase.com/dashboard/account/tokens), `SUPABASE_DB_PASSWORD` and
+   `SUPABASE_PROJECT_ID`, then run the **Deploy database** workflow from the
+   Actions tab. It also runs automatically whenever migrations change on `main`.
+
 4. **Auth settings** (Dashboard → Authentication):
    - Site URL: `https://your-domain.com`
    - Redirect URLs: `https://your-domain.com/**` (and your Vercel preview URL pattern if you use previews)
