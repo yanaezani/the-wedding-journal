@@ -48,4 +48,5 @@ jobs:
         run: supabase migration list --remote="$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD"
 
       - name: Apply migrations
-        run: supabase db push --remote="$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD"
+        # --yes: CI cannot answer the interactive confirmation prompt.
+        run: supabase db push --remote="$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD" --yes
