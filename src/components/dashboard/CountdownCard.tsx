@@ -27,7 +27,7 @@ export function CountdownCard({ event, today }: { event: WeddingEvent; today: st
         {formatEventDate(event.eventDate)}
         {startTime && ` · ${startTime}`}
       </p>
-      <p className="mt-5 font-serif text-4xl text-ink" aria-live="polite">
+      <p className="mt-5 font-serif text-4xl text-ink lining-nums" aria-live="polite">
         {countdown.kind === 'upcoming' ? (
           <>
             {countdown.days}

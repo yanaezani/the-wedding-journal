@@ -4,8 +4,11 @@ import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage';
+import { BudgetPage } from '@/pages/dashboard/BudgetPage';
+import { GuestsPage } from '@/pages/dashboard/GuestsPage';
 import { OverviewPage } from '@/pages/dashboard/OverviewPage';
 import { SettingsPage } from '@/pages/dashboard/SettingsPage';
+import { TimelinePage } from '@/pages/dashboard/TimelinePage';
 import { OnboardingPage } from '@/pages/onboarding/OnboardingPage';
 import { JoinWeddingPage } from '@/pages/public/JoinWeddingPage';
 import { LandingPage } from '@/pages/public/LandingPage';
@@ -43,6 +46,9 @@ export const routes: RouteObject[] = [
             element: <AppShell />,
             children: [
               { index: true, element: <OverviewPage /> },
+              { path: 'timeline', element: <TimelinePage /> },
+              { path: 'budget', element: <BudgetPage /> },
+              { path: 'guests', element: <GuestsPage /> },
               { path: 'settings', element: <SettingsPage /> },
             ],
           },

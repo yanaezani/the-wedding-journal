@@ -3,6 +3,7 @@ import {
   daysBetween,
   describeCountdown,
   formatEventDate,
+  formatTimeAgo,
   formatRelativeExpiry,
   formatTime,
   getCountdown,
@@ -99,5 +100,20 @@ describe('formatRelativeExpiry', () => {
 
   it('reports expired invitations', () => {
     expect(formatRelativeExpiry('2026-12-31T00:00:00Z', now)).toBe('Expired');
+  });
+});
+
+describe('formatTimeAgo', () => {
+  const now = new Date('2026-06-15T12:00:00Z');
+  it('describes recent times in words', () => {
+    expect(formatTimeAgo('2026-06-15T11:59:30Z', now)).toBe('just now');
+    expect(formatTimeAgo('2026-06-15T11:55:00Z', now)).toBe('5 minutes ago');
+    expect(formatTimeAgo('2026-06-15T11:00:00Z', now)).toBe('1 hour ago');
+    expect(formatTimeAgo('2026-06-14T10:00:00Z', now)).toBe('yesterday');
+    expect(formatTimeAgo('2026-06-12T12:00:00Z', now)).toBe('3 days ago');
+  });
+
+  it('falls back to a short date after a week', () => {
+    expect(formatTimeAgo('2026-05-01T12:00:00Z', now)).toMatch(/2026/);
   });
 });

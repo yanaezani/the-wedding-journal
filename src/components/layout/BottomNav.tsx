@@ -9,7 +9,7 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
       <ul className="mx-auto flex max-w-md justify-around">
-        {MOBILE_NAVIGATION.map(({ label, path, icon: Icon }) => (
+        {MOBILE_NAVIGATION.map(({ label, shortLabel, path, icon: Icon }) => (
           <li key={path} className="flex-1">
             <NavLink
               to={path}
@@ -22,7 +22,7 @@ export function BottomNav() {
               }
             >
               <Icon aria-hidden="true" className="size-5" strokeWidth={1.6} />
-              {label}
+              {shortLabel ?? label}
             </NavLink>
           </li>
         ))}

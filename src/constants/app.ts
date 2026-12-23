@@ -19,4 +19,7 @@ export const ROUTES = {
   join: (token: string) => `/join/${encodeURIComponent(token)}`,
   app: '/app',
   settings: '/app/settings',
+  timeline: '/app/timeline',
+  budget: '/app/budget',
+  guests: '/app/guests',
 } as const;

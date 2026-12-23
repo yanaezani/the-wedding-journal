@@ -17,6 +17,11 @@
   --color-danger-soft: #f6e6e3;
   --color-success-soft: #e9eee6;
 
+  /* Chart series colours (validated for colour-blind separation on white). Data only, never text. */
+  --color-chart-bride: #bd5a5a;
+  --color-chart-groom: #2b6fa0;
+  --color-chart-shared: #c8962f;
+
   --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
