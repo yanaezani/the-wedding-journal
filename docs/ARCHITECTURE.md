@@ -169,7 +169,7 @@ has `id uuid`, `wedding_id uuid`, `created_at`, `updated_at`, `created_by`,
 
 1. **RLS enabled on every table in `public`**, including lookup tables. Tables
    with no policy for a role are unreadable to that role.
-2. **`anon` gets no table privileges at all** (`revoke all ... from anon`). Even
+2. **Privileges are granted explicitly per table** (newer Supabase projects grant nothing by default; see `20261223000100_explicit_api_grants.sql`). **`anon` gets no table privileges at all** (`revoke all ... from anon`). Even
    a missing policy cannot leak to guests. Guests only get `execute` on the
    `public_*` functions.
 3. **Membership helper:** `private.is_wedding_member(wedding_id)` is

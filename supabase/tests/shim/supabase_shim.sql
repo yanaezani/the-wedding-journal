@@ -23,11 +23,9 @@ create schema if not exists storage;
 
 grant usage on schema public, extensions, auth, storage to anon, authenticated, service_role;
 
--- Supabase grants API roles broad default privileges; RLS and our explicit
--- revokes are what actually protect data. Reproduce that starting point.
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+-- Newer Supabase projects do NOT grant table privileges to the API roles by
+-- default (tables are not auto-exposed to the Data API). Migrations must grant
+-- exactly what each role needs, so the shim deliberately grants nothing here.
 
 create table auth.users (
   id uuid primary key default gen_random_uuid(),

@@ -274,3 +274,12 @@ select tests.authenticate_as(null);
 set role anon;
 select tests.row_count($$select 1 from storage.objects$$, 0, 'anon cannot see private files');
 reset role;
+
+-- ---------------------------------------------------------------------------
+-- Privilege guard: signed-in users must not be able to write trigger/function-only data.
+-- ---------------------------------------------------------------------------
+select tests.ok(not has_table_privilege('authenticated', 'public.activities', 'insert'), 'authenticated cannot insert activities');
+select tests.ok(not has_table_privilege('authenticated', 'public.wedding_members', 'insert'), 'authenticated cannot insert members');
+select tests.ok(not has_table_privilege('authenticated', 'public.public_rate_limits', 'select'), 'authenticated cannot read rate limits');
+select tests.ok(not has_column_privilege('authenticated', 'public.wedding_invitations', 'token_hash', 'select'), 'authenticated cannot read token hashes');
+select tests.ok(not has_column_privilege('authenticated', 'public.gift_reservations', 'quantity', 'update'), 'authenticated cannot change reservation quantity');
