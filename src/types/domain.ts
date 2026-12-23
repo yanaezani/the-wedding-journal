@@ -8,6 +8,7 @@ export type EventCategory = 'tunang' | 'nikah' | 'majlis' | 'other';
 export interface Wedding {
   id: string;
   name: string;
+  budgetTarget: number | null;
   brideName: string;
   groomName: string;
   currency: string;
@@ -70,4 +71,95 @@ export interface InvitationPreview {
   invitedEmailHint: string;
   status: InvitationStatus;
   expiresAt: string;
+}
+
+export type Payer = Enums<'payer'>;
+export type PaymentStatus = Enums<'payment_status'>;
+export type PaymentMethod = Enums<'payment_method'>;
+export type GuestCategory = Enums<'guest_category'>;
+export type WeddingSide = Enums<'wedding_side'>;
+export type RsvpStatus = Enums<'rsvp_status'>;
+export type GuestInvitationStatus = Enums<'guest_invitation_status'>;
+export type TaskStatus = Enums<'task_status'>;
+export type ActivityAction = Enums<'activity_action'>;
+
+export interface WeddingEventDetails extends WeddingEvent {
+  expectedGuests: number | null;
+  estimatedBudget: number | null;
+  description: string;
+  privateNotes: string;
+}
+
+export interface Savings {
+  id: string;
+  userId: string;
+  role: MemberRole | null;
+  memberName: string;
+  openingBalance: number;
+  currentAmount: number;
+  monthlyContribution: number;
+  targetAmount: number;
+  notes: string;
+  updatedAt: string;
+}
+
+export interface SavingsTransaction {
+  id: string;
+  savingsId: string;
+  amount: number;
+  transactionDate: string;
+  note: string;
+}
+
+export interface BudgetCategory {
+  id: string;
+  name: string;
+  estimatedAmount: number;
+  notes: string;
+  isDefault: boolean;
+  sortOrder: number;
+}
+
+export interface Expense {
+  id: string;
+  categoryId: string;
+  description: string;
+  amount: number;
+  amountPaid: number;
+  dueDate: string | null;
+  paymentDate: string | null;
+  paidBy: Payer;
+  paymentMethod: PaymentMethod | null;
+  paymentStatus: PaymentStatus;
+  notes: string;
+}
+
+export interface Guest {
+  id: string;
+  fullName: string;
+  phone: string | null;
+  email: string | null;
+  category: GuestCategory;
+  side: WeddingSide;
+  companions: number;
+  rsvpStatus: RsvpStatus;
+  invitationStatus: GuestInvitationStatus;
+  dietaryRequirements: string;
+  privateNotes: string;
+}
+
+export interface TaskSummaryItem {
+  id: string;
+  title: string;
+  status: TaskStatus;
+  dueDate: string | null;
+}
+
+export interface Activity {
+  id: string;
+  actorId: string | null;
+  action: ActivityAction;
+  entityType: string;
+  summary: string;
+  createdAt: string;
 }

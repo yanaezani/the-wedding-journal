@@ -5,7 +5,8 @@ _A little space for our forever._
 A private wedding planning and collaboration platform for a couple, from Tunang
 to Nikah to Majlis, with a separate public portal for guests.
 
-**Status:** Phase 1 (Foundation) complete. See [the Phase 1 report](docs/PHASE-1-REPORT.md).
+**Status:** Phase 2 (Core management: dashboard, timeline, budget & savings, guests) complete. See the
+[Phase 1 report](docs/PHASE-1-REPORT.md) and [Phase 2 report](docs/PHASE-2-REPORT.md).
 
 ## Stack
 

@@ -2,35 +2,19 @@ import { AppError, raise } from '@/lib/errors';
 import { supabase } from '@/lib/supabase/client';
 import type { CreateWeddingValues, WeddingProfileValues } from '@/schemas/wedding';
 import type { Tables } from '@/types/database';
-import type { Wedding, WeddingEvent, WeddingMember, Workspace } from '@/types/domain';
+import type { Wedding, WeddingMember, Workspace } from '@/types/domain';
 
 function toWedding(row: Tables<'weddings'>): Wedding {
   return {
     id: row.id,
     name: row.name,
+    budgetTarget: row.budget_target,
     brideName: row.bride_name,
     groomName: row.groom_name,
     currency: row.currency,
     timezone: row.timezone,
     publicCode: row.public_code,
     isPublished: row.is_published,
-  };
-}
-
-function toWeddingEvent(row: Tables<'wedding_events'>): WeddingEvent {
-  return {
-    id: row.id,
-    name: row.name,
-    category: row.category,
-    eventDate: row.event_date,
-    startTime: row.start_time,
-    endTime: row.end_time,
-    venue: row.venue,
-    address: row.address,
-    mapsUrl: row.maps_url,
-    status: row.status,
-    isPublic: row.is_public,
-    sortOrder: row.sort_order,
   };
 }
 
@@ -105,15 +89,4 @@ export async function updateWeddingProfile(weddingId: string, values: WeddingPro
     .update({ name: values.name, bride_name: values.brideName, groom_name: values.groomName })
     .eq('id', weddingId);
   if (error) raise(error);
-}
-
-export async function listWeddingEvents(weddingId: string): Promise<WeddingEvent[]> {
-  const { data, error } = await supabase
-    .from('wedding_events')
-    .select('*')
-    .eq('wedding_id', weddingId)
-    .order('sort_order')
-    .order('event_date', { nullsFirst: false });
-  if (error) raise(error);
-  return data.map(toWeddingEvent);
 }

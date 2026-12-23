@@ -97,7 +97,128 @@ type WeddingEventRow = {
   updated_by: string | null;
 };
 
+type Payer = 'bride' | 'groom' | 'shared';
+type PaymentStatus = 'unpaid' | 'partially_paid' | 'paid';
+type PaymentMethod = 'cash' | 'bank_transfer' | 'card' | 'ewallet' | 'cheque' | 'other';
+type GuestCategory = 'family' | 'relatives' | 'friends' | 'colleagues' | 'others';
+type WeddingSide = 'bride' | 'groom';
+type RsvpStatus = 'pending' | 'attending' | 'declined';
+type GuestInvitationStatus = 'not_sent' | 'sent';
+type TaskStatus = 'not_started' | 'in_progress' | 'completed';
+type TaskPriority = 'low' | 'medium' | 'high';
+type ActivityAction = 'created' | 'updated' | 'deleted' | 'completed';
+
+type AuditColumns = {
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  updated_by: string | null;
+};
+
+type SavingsRow = AuditColumns & {
+  id: string;
+  wedding_id: string;
+  user_id: string;
+  opening_balance: number;
+  current_amount: number;
+  monthly_contribution: number;
+  target_amount: number;
+  notes: string;
+};
+
+type SavingsTransactionRow = AuditColumns & {
+  id: string;
+  wedding_id: string;
+  savings_id: string;
+  amount: number;
+  transaction_date: string;
+  note: string;
+};
+
+type BudgetCategoryRow = AuditColumns & {
+  id: string;
+  wedding_id: string;
+  name: string;
+  estimated_amount: number;
+  notes: string;
+  is_default: boolean;
+  sort_order: number;
+};
+
+type ExpenseRow = AuditColumns & {
+  id: string;
+  wedding_id: string;
+  category_id: string;
+  description: string;
+  amount: number;
+  amount_paid: number;
+  due_date: string | null;
+  payment_date: string | null;
+  paid_by: Payer;
+  payment_method: PaymentMethod | null;
+  payment_status: PaymentStatus;
+  receipt_path: string | null;
+  notes: string;
+};
+
+type GuestRow = AuditColumns & {
+  id: string;
+  wedding_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  category: GuestCategory;
+  side: WeddingSide;
+  companions: number;
+  rsvp_status: RsvpStatus;
+  invitation_status: GuestInvitationStatus;
+  dietary_requirements: string;
+  private_notes: string;
+};
+
+type PreparationTaskRow = AuditColumns & {
+  id: string;
+  wedding_id: string;
+  category_id: string | null;
+  title: string;
+  description: string;
+  assigned_to: string | null;
+  due_date: string | null;
+  priority: TaskPriority;
+  status: TaskStatus;
+  completed_at: string | null;
+  notes: string;
+  sort_order: number;
+};
+
+type ActivityRow = {
+  id: string;
+  wedding_id: string;
+  actor_id: string | null;
+  action: ActivityAction;
+  entity_type: string;
+  entity_id: string | null;
+  summary: string;
+  metadata: Json;
+  created_at: string;
+};
+
+type BudgetCategorySummaryRow = {
+  category_id: string;
+  wedding_id: string;
+  name: string;
+  estimated_amount: number;
+  actual_amount: number;
+  paid_amount: number;
+  outstanding_amount: number;
+};
+
 type ServerManaged = 'id' | 'created_at' | 'updated_at' | 'created_by' | 'updated_by';
+
+/** Insert shape for a workspace table: required columns plus any optional ones. */
+type WorkspaceInsert<Row, Required extends keyof Row> = Pick<Row, Required> &
+  Partial<Omit<Row, ServerManaged | Required>>;
+type WorkspaceUpdate<Row> = Partial<Omit<Row, ServerManaged | 'wedding_id'>>;
 
 export type Database = {
   __InternalSupabase: { PostgrestVersion: '12' };
@@ -135,8 +256,55 @@ export type Database = {
         Update: Partial<Omit<WeddingEventRow, ServerManaged | 'wedding_id'>>;
         Relationships: [];
       };
+      savings: {
+        Row: SavingsRow;
+        Insert: WorkspaceInsert<SavingsRow, 'wedding_id' | 'user_id'>;
+        Update: WorkspaceUpdate<SavingsRow>;
+        Relationships: [];
+      };
+      savings_transactions: {
+        Row: SavingsTransactionRow;
+        Insert: WorkspaceInsert<SavingsTransactionRow, 'wedding_id' | 'savings_id' | 'amount'>;
+        Update: WorkspaceUpdate<SavingsTransactionRow>;
+        Relationships: [];
+      };
+      budget_categories: {
+        Row: BudgetCategoryRow;
+        Insert: WorkspaceInsert<BudgetCategoryRow, 'wedding_id' | 'name'>;
+        Update: WorkspaceUpdate<BudgetCategoryRow>;
+        Relationships: [];
+      };
+      expenses: {
+        Row: ExpenseRow;
+        Insert: WorkspaceInsert<ExpenseRow, 'wedding_id' | 'category_id' | 'description' | 'amount'>;
+        Update: WorkspaceUpdate<ExpenseRow>;
+        Relationships: [];
+      };
+      guests: {
+        Row: GuestRow;
+        Insert: WorkspaceInsert<GuestRow, 'wedding_id' | 'full_name' | 'side'>;
+        Update: WorkspaceUpdate<GuestRow>;
+        Relationships: [];
+      };
+      preparation_tasks: {
+        Row: PreparationTaskRow;
+        Insert: WorkspaceInsert<PreparationTaskRow, 'wedding_id' | 'title'>;
+        Update: WorkspaceUpdate<PreparationTaskRow>;
+        Relationships: [];
+      };
+      activities: {
+        Row: ActivityRow;
+        Insert: Pick<ActivityRow, 'wedding_id' | 'action' | 'entity_type' | 'summary'> & Partial<ActivityRow>;
+        Update: Partial<ActivityRow>;
+        Relationships: [];
+      };
     };
-    Views: { [_ in never]: never };
+    Views: {
+      budget_category_summary: {
+        Row: BudgetCategorySummaryRow;
+        Relationships: [];
+      };
+    };
     Functions: {
       create_wedding: {
         Args: {
@@ -178,6 +346,16 @@ export type Database = {
       member_role: MemberRole;
       invitation_status: InvitationStatus;
       event_status: EventStatus;
+      payer: Payer;
+      payment_status: PaymentStatus;
+      payment_method: PaymentMethod;
+      guest_category: GuestCategory;
+      wedding_side: WeddingSide;
+      rsvp_status: RsvpStatus;
+      guest_invitation_status: GuestInvitationStatus;
+      task_status: TaskStatus;
+      task_priority: TaskPriority;
+      activity_action: ActivityAction;
     };
     CompositeTypes: { [_ in never]: never };
   };
@@ -185,3 +363,4 @@ export type Database = {
 
 export type Tables<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row'];
 export type Enums<T extends keyof Database['public']['Enums']> = Database['public']['Enums'][T];
+export type Views<T extends keyof Database['public']['Views']> = Database['public']['Views'][T]['Row'];

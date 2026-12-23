@@ -103,3 +103,19 @@ export function formatRelativeExpiry(expiresAt: string, now: Date = new Date()):
   if (diffDays <= 0) return 'Expired';
   return diffDays === 1 ? 'Expires in 1 day' : `Expires in ${diffDays} days`;
 }
+
+/** "just now", "5 minutes ago", "yesterday", "3 days ago", then a short date. */
+export function formatTimeAgo(timestamp: string, now: Date = new Date()): string {
+  const seconds = Math.max(0, Math.round((now.getTime() - new Date(timestamp).getTime()) / 1000));
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return minutes === 1 ? '1 minute ago' : `${String(minutes)} minutes ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours === 1 ? '1 hour ago' : `${String(hours)} hours ago`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return 'yesterday';
+  if (days < 7) return `${String(days)} days ago`;
+  return new Intl.DateTimeFormat('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }).format(
+    new Date(timestamp),
+  );
+}

@@ -24,6 +24,8 @@ export interface NavigationItem {
   available: boolean;
   /** Shown in the mobile bottom bar (max 5). */
   primaryOnMobile: boolean;
+  /** Shorter label for the mobile bottom bar. */
+  shortLabel?: string;
 }
 
 export const PRIVATE_NAVIGATION: readonly NavigationItem[] = [
@@ -32,11 +34,19 @@ export const PRIVATE_NAVIGATION: readonly NavigationItem[] = [
     label: 'Wedding Timeline',
     path: '/app/timeline',
     icon: CalendarHeart,
-    available: false,
-    primaryOnMobile: false,
+    available: true,
+    primaryOnMobile: true,
+    shortLabel: 'Timeline',
   },
-  { label: 'Budget & Savings', path: '/app/budget', icon: Wallet, available: false, primaryOnMobile: true },
-  { label: 'Guests', path: '/app/guests', icon: Users, available: false, primaryOnMobile: true },
+  {
+    label: 'Budget & Savings',
+    path: '/app/budget',
+    icon: Wallet,
+    available: true,
+    primaryOnMobile: true,
+    shortLabel: 'Budget',
+  },
+  { label: 'Guests', path: '/app/guests', icon: Users, available: true, primaryOnMobile: true },
   { label: 'Checklist', path: '/app/checklist', icon: CheckSquare, available: false, primaryOnMobile: true },
   { label: 'Inspiration', path: '/app/inspiration', icon: Images, available: false, primaryOnMobile: false },
   { label: 'Vendors', path: '/app/vendors', icon: Store, available: false, primaryOnMobile: false },

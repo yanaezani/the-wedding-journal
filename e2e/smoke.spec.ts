@@ -37,7 +37,9 @@ test('unknown routes show a not found page', async ({ page }) => {
 test('pages never scroll horizontally on small screens', async ({ page }) => {
   for (const path of ['/', '/login', '/register']) {
     await page.goto(path);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
     expect(overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(0);
   }
 });
